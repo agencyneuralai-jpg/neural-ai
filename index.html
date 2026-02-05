@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural AI | Custom AI Agents & Solutions</title>
+  <meta name="description"
+    content="Neural AI Agency builds custom AI agents that work 24/7/365. Leading the industry in AI agent developer tools, observability, and expertise.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <script src="translations.js"></script>
+</head>
+
+<body>
+  <div id="three-container"></div>
+  <div class="glow-bg"></div>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-wrapper">
+        <div id="mini-brain-logo"></div>
+        <span class="logo">Neural AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+        <li><a href="agents.html" data-i18n="nav-agents">Agents</a></li>
+        <li><a href="book-demo.html" class="btn-primary" data-i18n="nav-book">Book a Demo</a></li>
+        <li><button id="lang-toggle" class="lang-toggle">العربية</button></li>
+      </ul>
+      <div class="mobile-menu-toggle">
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <a href="#" class="announcement-bar">
+        <span class="badge" data-i18n="new">New</span>
+        <span class="text" data-i18n="announcement">Neural AI raises $2.6M to scale enterprise agents</span>
+        <span class="arrow">→</span>
+      </a>
+      <h1 class="glow-text" data-i18n="hero-title">Neural AI Builds Custom AI Agents That Work 24/7/365.</h1>
+      <p class="hero-subtext" data-i18n="hero-subtext">Neural AI has helped hundreds of companies build AI Agents that
+        cut costs, boost revenue,
+        and streamline processes.</p>
+
+      <div class="hero-actions">
+        <a href="book-demo.html" class="btn-primary-large" data-i18n="cta-book">Book a Demo</a>
+      </div>
+
+      <div class="pain-section">
+        <h2 class="pain-title glow-text" data-i18n="pain-title">Are you losing money every day?</h2>
+        <div class="pain-grid">
+          <div class="pain-card">
+            <div class="pain-icon">×</div>
+            <p data-i18n="pain-1">Manual tasks consuming 20+ hours a week</p>
+          </div>
+          <div class="pain-card">
+            <div class="pain-icon">×</div>
+            <p data-i18n="pain-2">Lead loss due to slow response times</p>
+          </div>
+          <div class="pain-card">
+            <div class="pain-icon">×</div>
+            <p data-i18n="pain-3">Errors in invoicing and data entry</p>
+          </div>
+          <div class="pain-card">
+            <div class="pain-icon">×</div>
+            <p data-i18n="pain-4">Paying salaries for automatable work</p>
+          </div>
+          <div class="pain-card">
+            <div class="pain-icon">×</div>
+            <p data-i18n="pain-5">Lack of visibility in operations</p>
+          </div>
+        </div>
+        <a href="book-demo.html" class="pain-cta-btn">
+          <span data-i18n="pain-cta">We solve all this. In 9 days.</span>
+          <div class="cta-icons">
+            <svg class="bolt-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M13 3l-1.5 9h5.5l-7 10 1.5-9H6l7-10z" />
+            </svg>
+            <svg class="arrow-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+            </svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="info-section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="info-title">Automate Workflows in Weeks Not Quarters</h2>
+      <div class="info-text">
+        <p data-i18n="info-text-1">Since 2023, Neural AI has built and reviewed hundreds of custom AI Agents for
+          startups and Fortune 500s.</p>
+        <p data-i18n="info-text-2">Neural AI helps clients quickly prototype and productionize AI Agents that are safe
+          and provide a positive
+          ROI. Neural AI is the world's leading AI Agent consulting firm.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="solutions-section">
+    <div class="container">
+      <h2 class="section-title solutions-main-title" data-i18n="solutions-title">Business Solutions</h2>
+      <div class="solutions-grid">
+        <div class="sol-card">
+          <div class="sol-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path
+                d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 00-1.02.24l-2.2 2.2a15.045 15.045 0 01-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2a9 9 0 00-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z" />
+            </svg>
+          </div>
+          <h3 data-i18n="sol-3-title">Arabic Dialect Support</h3>
+          <p data-i18n="sol-3-desc">Natural conversations in any Arabic dialect, understanding local expressions and
+            responding humanly.</p>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path
+                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+            </svg>
+          </div>
+          <h3 data-i18n="sol-2-title">Appointment Booking</h3>
+          <p data-i18n="sol-2-desc">Automated scheduling that books directly into the calendar without any manual
+            effort.</p>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5l7.5-7.5V7h-3v3l-7.5 7.5z" />
+            </svg>
+          </div>
+          <h3 data-i18n="sol-1-title">24/7 Response</h3>
+          <p data-i18n="sol-1-desc">AI-powered responses around the clock, ensuring no query is left unanswered.</p>
+        </div>
+        <div class="sol-card featured-sol-card" id="whatsapp-sol-trigger" style="cursor: pointer;">
+          <span class="sol-badge" data-i18n="badge-new">New</span>
+          <div class="sol-icon-box">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path
+                d="M20 2H4c-1.1 0-2 .9-2 2v15.51c0 1.5 1.69 2.39 2.93 1.56L8.5 18H20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H7.67l-1.67 1.11V4h14v12z" />
+            </svg>
+          </div>
+          <h3 data-i18n="sol-4-title">WhatsApp Automation</h3>
+          <p data-i18n="sol-4-desc">Seamless integration with WhatsApp for instant communication and booking
+            confirmations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-section" id="results">
+    <div class="container">
+      <h2 class="section-title glow-text" data-i18n="results-title">Real Results. Real Business.</h2>
+      <div class="results-grid">
+        <!-- Case 1: Hospital -->
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-icon-main">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path
+                  d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z" />
+              </svg>
+            </div>
+            <h3 data-i18n="case-1-title">Medium Hospital (100 Beds)</h3>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <div class="case-mini-icon problem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                </svg></div>
+              <div class="case-text">
+                <span class="case-label" data-i18n="lbl-problem">Problem</span>
+                <p data-i18n="case-1-prob">Over 200 calls daily, 3 exhausted staff.</p>
+              </div>
+            </div>
+            <div class="case-row">
+              <div class="case-mini-icon solution"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                </svg></div>
+              <div class="case-text">
+                <span class="case-label" data-i18n="lbl-solution">Solution</span>
+                <p data-i18n="case-1-sol">AI-powered appointment management via WhatsApp.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-metrics">
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-1-m1-val">90%</span>
+              <p class="metric-lbl" data-i18n="case-1-m1-lbl">Response time < 1 min</p>
+            </div>
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-1-m2-val">35 hrs</span>
+              <p class="metric-lbl" data-i18n="case-1-m2-lbl">Weekly time saved</p>
+            </div>
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-1-m3-val">18%</span>
+              <p class="metric-lbl" data-i18n="case-1-m3-lbl">Reduced no-show rates</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 2: Hotel -->
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-icon-main">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path
+                  d="M7 13h5.67l-1.41-1.41L12.67 10l4 4-4 4-1.41-1.41L12.67 15H7v-2zM19 7h-2V5c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 5h6v2H9V5zm10 14H5V9h14v10z" />
+              </svg>
+            </div>
+            <h3 data-i18n="case-2-title">Small Hotel (40 Rooms)</h3>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <div class="case-mini-icon problem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                </svg></div>
+              <div class="case-text">
+                <span class="case-label" data-i18n="lbl-problem">Problem</span>
+                <p data-i18n="case-2-prob">Scattered bookings across multiple platforms.</p>
+              </div>
+            </div>
+            <div class="case-row">
+              <div class="case-mini-icon solution"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                </svg></div>
+              <div class="case-text">
+                <span class="case-label" data-i18n="lbl-solution">Solution</span>
+                <p data-i18n="case-2-sol">Centralized AI booking system.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-metrics">
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-2-m1-val">0</span>
+              <p class="metric-lbl" data-i18n="case-2-m1-lbl">Missed bookings</p>
+            </div>
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-2-m2-val">30 hrs</span>
+              <p class="metric-lbl" data-i18n="case-2-m2-lbl">Weekly efficiency gain</p>
+            </div>
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-2-m3-val">★4.8</span>
+              <p class="metric-lbl" data-i18n="case-2-m3-lbl">Guest rating (from 4.2)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 3: Dental Clinic -->
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-icon-main">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+              </svg>
+            </div>
+            <h3 data-i18n="case-3-title">Dental Clinic (4 Doctors)</h3>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <div class="case-mini-icon problem"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                </svg></div>
+              <div class="case-text">
+                <span class="case-label" data-i18n="lbl-problem">Problem</span>
+                <p data-i18n="case-3-prob">Booking scattered across multiple platforms.</p>
+              </div>
+            </div>
+            <div class="case-row">
+              <div class="case-mini-icon solution"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                </svg></div>
+              <div class="case-text">
+                <span class="case-label" data-i18n="lbl-solution">Solution</span>
+                <p data-i18n="case-3-sol">Custom AI system that understands and responds humanly, handles any question,
+                  books directly in calendar, and learns from every chat.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-metrics">
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-3-m3-val">1,646</span>
+              <p class="metric-lbl" data-i18n="case-3-m3-lbl">Appointments booked</p>
+            </div>
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-3-m2-val">25%</span>
+              <p class="metric-lbl" data-i18n="case-3-m2-lbl">Efficiency boost</p>
+            </div>
+            <div class="metric-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
+              </svg>
+              <span class="metric-val" data-i18n="case-3-m1-val">40%</span>
+              <p class="metric-lbl" data-i18n="case-3-m1-lbl">Engagement increase</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews-section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="reviews-title">What Our Clients Say</h2>
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="stars">★★★★★</div>
+            <div class="quote-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M14 17h3l2-4V7h-6v6h3M6 17h3l2-4V7H5v6h3l-2 4z" />
+              </svg>
+            </div>
+          </div>
+          <p class="review-text" data-i18n="review-1-text">Review text placeholder...</p>
+          <div class="review-metric">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+            <span data-i18n="review-1-metric">Metric placeholder</span>
+          </div>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">A</div>
+            <div class="reviewer-details">
+              <h4 data-i18n="review-1-author">Author Name</h4>
+              <span data-i18n="review-1-role">Role</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="stars">★★★★★</div>
+            <div class="quote-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M14 17h3l2-4V7h-6v6h3M6 17h3l2-4V7H5v6h3l-2 4z" />
+              </svg>
+            </div>
+          </div>
+          <p class="review-text" data-i18n="review-2-text">Review text placeholder...</p>
+          <div class="review-metric">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+            <span data-i18n="review-2-metric">Metric placeholder</span>
+          </div>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">K</div>
+            <div class="reviewer-details">
+              <h4 data-i18n="review-2-author">Author Name</h4>
+              <span data-i18n="review-2-role">Role</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="stars">★★★★★</div>
+            <div class="quote-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M14 17h3l2-4V7h-6v6h3M6 17h3l2-4V7H5v6h3l-2 4z" />
+              </svg>
+            </div>
+          </div>
+          <p class="review-text" data-i18n="review-3-text">Review text placeholder...</p>
+          <div class="review-metric">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+            <span data-i18n="review-3-metric">Metric placeholder</span>
+          </div>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">S</div>
+            <div class="reviewer-details">
+              <h4 data-i18n="review-3-author">Author Name</h4>
+              <span data-i18n="review-3-role">Role</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="stars">★★★★★</div>
+            <div class="quote-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M14 17h3l2-4V7h-6v6h3M6 17h3l2-4V7H5v6h3l-2 4z" />
+              </svg>
+            </div>
+          </div>
+          <p class="review-text" data-i18n="review-4-text">Review text placeholder...</p>
+          <div class="review-metric">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+            <span data-i18n="review-4-metric">Metric placeholder</span>
+          </div>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">Y</div>
+            <div class="reviewer-details">
+              <h4 data-i18n="review-4-author">Author Name</h4>
+              <span data-i18n="review-4-role">Role</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <h2 class="section-title" data-i18n="faq-title">Common Questions</h2>
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3 data-i18n="faq-1-q">How long does it take to build an agent?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">
+            <p data-i18n="faq-1-a">We typically launch your custom MVP agent in just 9 days...</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3 data-i18n="faq-2-q">Does it support Arabic dialects?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">
+            <p data-i18n="faq-2-a">Yes! Our agents are native speakers...</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3 data-i18n="faq-3-q">Is my data secure?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">
+            <p data-i18n="faq-3-a">Absolutely. We use enterprise-grade encryption...</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3 data-i18n="faq-4-q">Can it integrate with my existing CRM?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">
+            <p data-i18n="faq-4-a">Yes, we integrate seamlessly with HubSpot...</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3 data-i18n="faq-5-q">What happens if the AI doesn't know the answer?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-body">
+            <p data-i18n="faq-5-a">The agent is designed to gracefully escalate...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer" id="contact">
+    <div class="container footer-container">
+      <div class="footer-columns">
+        <!-- Brand & Contact Column -->
+        <div class="footer-col brand-col">
+          <div class="footer-brand">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" class="brand-icon">
+              <!-- Using the same brain icon path as header -->
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+            </svg>
+            <h3>Neural AI</h3>
+          </div>
+          <p class="footer-slogan" data-i18n="footer-slogan">Smart Automation for Business</p>
+
+          <div class="contact-info">
+            <a href="mailto:agencyneuralai@gmail.com" class="contact-link">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path
+                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+              </svg>
+              agencyneuralai@gmail.com
+            </a>
+            <a href="https://wa.me/201515167035" target="_blank" class="contact-link">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path
+                  d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z" />
+              </svg>
+              +20 1515167035
+            </a>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.instagram.com/neural_ai_agencey/" target="_blank" class="social-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path
+                  d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services Column -->
+        <div class="footer-col">
+          <h5 data-i18n="footer-col-1">Services</h5>
+          <ul>
+            <li><a href="#about" data-i18n="footer-link-1">24/7 Response</a></li>
+            <li><a href="#about" data-i18n="footer-link-2">Appointment Booking</a></li>
+            <li><a href="#about" data-i18n="footer-link-3">Arabic Dialect Support</a></li>
+            <li><a href="#about" data-i18n="footer-link-4">WhatsApp Automation</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Column -->
+        <div class="footer-col">
+          <h5 data-i18n="footer-col-2">Company</h5>
+          <ul>
+            <li><a href="#about" data-i18n="footer-link-5">About Us</a></li>
+            <li><a href="#results" data-i18n="footer-link-6">Case Studies</a></li>
+            <li><a href="#contact" data-i18n="footer-link-7">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal Column -->
+        <div class="footer-col">
+          <h5 data-i18n="footer-col-3">Legal</h5>
+          <ul>
+            <li><a href="#" data-i18n="footer-link-8">Privacy Policy</a></li>
+            <li><a href="#" data-i18n="footer-link-9">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="copyright">© 2026 Neural AI Agency. All rights reserved.</p>
+        <p class="footer-rights" data-i18n="footer-rights">Designed for Middle East Business</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="chat-widget" class="chat-widget">
+    <button id="chat-toggle" class="chat-toggle">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+      </svg>
+    </button>
+    <div id="chat-window" class="chat-window hidden">
+      <div class="chat-header">
+        <span data-i18n="chat-header">Neural Support</span>
+        <button id="chat-close" class="chat-close">&times;</button>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="message bot" data-i18n="chat-bot-msg">How can I help you today?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type a message..."
+          data-i18n-attr="placeholder:chat-placeholder">
+        <button id="chat-send" class="chat-send" data-i18n="chat-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Agent Modal -->
+  <div id="whatsapp-modal" class="modal-backdrop">
+    <div class="whatsapp-chat-window">
+      <div class="whatsapp-header">
+        <div class="agent-avatar-status">
+          <div class="agent-avatar">
+            <img src="assets/agents/whatsapp.png" alt="Agent">
+            <span class="status-indicator"></span>
+          </div>
+          <div class="agent-info-header">
+            <span class="agent-name" data-i18n="wa-agent-name">WhatsApp Agent</span>
+            <span class="agent-status" data-i18n="wa-status-online">Online</span>
+          </div>
+        </div>
+        <button id="close-whatsapp-modal" class="close-btn">&times;</button>
+      </div>
+
+      <div id="whatsapp-chat-area" class="whatsapp-chat-area">
+        <!-- Messages will be injected here -->
+      </div>
+
+      <div class="whatsapp-input-area">
+        <div class="voice-waveform" id="voice-waveform">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+        <div class="input-placeholder">Type a message...</div>
+        <div class="whatsapp-actions">
+          <button id="mute-toggle" class="action-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg>
+          </button>
+          <button class="send-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="translations.js"></script>
+  <script src="script.js?v=1.2"></script>
+</body>
+
+</html>

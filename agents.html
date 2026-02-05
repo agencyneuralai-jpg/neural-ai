@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents Gallery | Neural AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <div id="three-container"></div>
+    <div class="glow-bg"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <div id="mini-brain-logo"></div>
+                <span class="logo">Neural AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+                <li><a href="agents.html" class="active" data-i18n="nav-agents">Agents</a></li>
+                <li><a href="https://wa.me/201515167035" target="_blank" class="btn-primary" data-i18n="nav-book">Book a
+                        Demo</a></li>
+                <li><button id="lang-toggle" class="lang-toggle">العربية</button></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <h1 class="glow-text" data-i18n="gallery-title">Neural Agent Gallery</h1>
+            <p class="hero-subtext" data-i18n="gallery-subtext">Explore our specialized AI agents designed for seamless
+                integration and 24/7
+                efficiency.</p>
+
+            <div class="gallery-grid">
+                <a href="consulting.html" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/consulting.png" alt="Agent Consulting Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="consulting-title">Agent Consulting</h3>
+                        <p data-i18n="consulting-desc">Direct access to world-class experts to build, deploy and audit
+                            your AI agents.</p>
+                        <span class="btn-primary" data-i18n="learn-more">Learn More</span>
+                    </div>
+                </a>
+                <div class="agent-card" id="whatsapp-agent-card" style="cursor: pointer;">
+                    <div class="agent-image">
+                        <img src="assets/agents/whatsapp.png" alt="WhatsApp Agent Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-whatsapp">WhatsApp Agent</h3>
+                        <p data-i18n="agent-whatsapp-desc">Automate customer communication and sales directly on
+                            WhatsApp with natural language processing.</p>
+                        <a href="https://wa.me/201515167035" class="btn-primary" data-i18n="nav-book">Book a Demo</a>
+                    </div>
+                </div>
+
+                <a href="agent-experience.html?type=crm" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/crm.png" alt="CRM Intelligent Agent Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-crm">CRM Intelligent Agent</h3>
+                        <p data-i18n="agent-crm-desc">Automatically sync leads, update records, and provide insights
+                            across your entire CRM suite.
+                        </p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+
+                <a href="agent-experience.html?type=support" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/support.png" alt="Support Expert Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-support">Support Expert</h3>
+                        <p data-i18n="agent-support-desc">A multimodal agent capable of resolving complex technical
+                            issues and handling attachments.
+                        </p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+
+                <a href="agent-experience.html?type=sales" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/sales.png" alt="Sales Automation Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-sales">Sales Automation</h3>
+                        <p data-i18n="agent-sales-desc">Lead qualification and appointment setting agent that works
+                            across email and web platforms.
+                        </p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+
+                <a href="agent-experience.html?type=data" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/data.png" alt="Data Analyst AI Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-data">Data Analyst AI</h3>
+                        <p data-i18n="agent-data-desc">Transform raw enterprise data into actionable visual insights and
+                            reports in seconds.</p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Neural AI Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- WhatsApp Agent Modal -->
+    <!-- WhatsApp Demo Modal -->
+    <div id="whatsapp-demo-modal" class="wa-modal-backdrop">
+        <div class="wa-phone-frame">
+            <div class="wa-screen">
+                <div class="wa-header">
+                    <button class="wa-back-btn" id="close-demo">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                        </svg>
+                    </button>
+                    <div class="wa-contact-info">
+                        <div class="wa-avatar">🍝</div>
+                        <div>
+                            <div class="wa-contact-name">La Bella Restaurant</div>
+                            <div class="wa-online-status">
+                                <span class="wa-status-dot"></span>
+                                <span>online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wa-chat-area" id="wa-chat-messages">
+                    <div class="wa-date-divider"><span>Today</span></div>
+                </div>
+
+                <div class="wa-input-container">
+                    Demo Mode - Messages are automated
+                </div>
+
+                <button class="wa-restart-btn" id="restart-demo">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+                        <path
+                            d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
+                    </svg>
+                    Restart Demo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=1.2"></script>
+</body>
+
+</html>

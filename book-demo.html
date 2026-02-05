@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your AI Agent Demo | Neural AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Adapted to Neutral AI Theme (Purple/Dark) */
+            --primary: #a855f7;
+            /* Primary Glow Purple */
+            --primary-dark: #7e22ce;
+            /* Darker Purple */
+            --accent: #38bdf8;
+            /* Accent Blue */
+            --bg-dark: #0a0f1d;
+            /* Navy Soft */
+            --bg-darker: #02040a;
+            /* Main BG */
+            --bg-card: rgba(10, 15, 29, 0.6);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(168, 85, 247, 0.2);
+            --error: #ef4444;
+            --success: #22c55e;
+        }
+
+        body {
+            font-family: 'Darker Grotesque', sans-serif;
+            background: var(--bg-darker);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, var(--primary) 2px, var(--primary) 3px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, var(--primary) 2px, var(--primary) 3px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+        }
+
+        @keyframes gridScroll {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .gradient-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 100px;
+            align-items: start;
+        }
+
+        /* Info Panel */
+        .info-panel {
+            position: sticky;
+            top: 40px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .info-title {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .info-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .info-features {
+            list-style: none;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: rgba(168, 85, 247, 0.03);
+            /* Purple tint */
+            border-radius: 12px;
+            border: 1px solid rgba(168, 85, 247, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(168, 85, 247, 0.06);
+            border-color: rgba(168, 85, 247, 0.2);
+            transform: translateX(8px);
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .feature-content h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .feature-content p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .social-proof {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .form-progress {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-step.active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            animation: progressFill 0.5s ease-out;
+        }
+
+        @keyframes progressFill {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeSlideIn 0.5s ease-out;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 32px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .form-label .required {
+            color: var(--error);
+            margin-left: 4px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(168, 85, 247, 0.05);
+            /* Purple tint */
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-hint {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-label {
+            display: block;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .radio-option input[type="radio"]:checked+.radio-label {
+            background: rgba(168, 85, 247, 0.1);
+            /* Purple tint */
+            border-color: var(--primary);
+        }
+
+        .radio-label:hover {
+            border-color: var(--primary);
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .radio-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .radio-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-option:hover {
+            border-color: var(--primary);
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(168, 85, 247, 0.3);
+            /* Purple Shadow */
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeSlideIn 0.8s ease-out;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            margin: 0 auto 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            animation: successPulse 1s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .success-text {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .success-details {
+            background: rgba(168, 85, 247, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* Error States */
+        .form-error {
+            color: var(--error);
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .form-input.error,
+        .form-select.error,
+        .form-textarea.error {
+            border-color: var(--error);
+        }
+
+        .form-input.error:focus,
+        .form-select.error:focus,
+        .form-textarea.error:focus {
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .booking-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .info-panel {
+                position: static;
+                order: 2;
+            }
+
+            .booking-form {
+                order: 1;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+
+            .info-card,
+            .booking-form {
+                padding: 32px 24px;
+            }
+
+            .info-title {
+                font-size: 32px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+    </style>
+    <style>
+        /* Dropdown Fixes */
+        select option {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+        }
+
+        /* Language Toggle Position */
+        .lang-toggle-wrapper {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            z-index: 10;
+        }
+
+        .lang-toggle {
+            background: transparent;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="lang-toggle-wrapper">
+                <button id="lang-toggle" class="lang-toggle">العربية</button>
+            </div>
+            <a href="index.html" style="text-decoration:none;">
+                <div class="logo">NEURAL AI</div>
+            </a>
+            <div class="header-subtitle" data-i18n="header-subtitle">Intelligent Automation for Modern Business</div>
+        </header>
+
+        <div class="booking-wrapper">
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <div class="info-card">
+                    <h1 class="info-title" data-i18n="book-title">Book Your Custom AI Agent Demo</h1>
+                    <p class="info-subtitle" data-i18n="book-subtitle">Experience firsthand how our AI agents can
+                        transform your business
+                        operations and customer interactions.</p>
+
+                    <ul class="info-features">
+                        <li class="feature-item">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-content">
+                                <h4 data-i18n="feat-tailored">Tailored Solution</h4>
+                                <p data-i18n="feat-tailored-desc">We'll demonstrate AI agents specifically configured
+                                    for your industry and use case
+                                </p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-content">
+                                <h4 data-i18n="feat-live">Live Interaction</h4>
+                                <p data-i18n="feat-live-desc">Test our agents in real-time with your actual business
+                                    scenarios</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">💡</div>
+                            <div class="feature-content">
+                                <h4 data-i18n="feat-expert">Expert Guidance</h4>
+                                <p data-i18n="feat-expert-desc">Get strategic insights from our AI specialists on
+                                    implementation</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <div class="feature-content">
+                                <h4 data-i18n="feat-roi">ROI Analysis</h4>
+                                <p data-i18n="feat-roi-desc">Receive a detailed breakdown of potential cost savings and
+                                    efficiency gains</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="social-proof">
+                        <div class="stats">
+                            <div>
+                                <div class="stat-value">500+</div>
+                                <div class="stat-label" data-i18n="stat-demos">Demos Given</div>
+                            </div>
+                            <div>
+                                <div class="stat-value">87%</div>
+                                <div class="stat-label" data-i18n="stat-conv">Conversion Rate</div>
+                            </div>
+                            <div>
+                                <div class="stat-value">45min</div>
+                                <div class="stat-label" data-i18n="stat-dur">Avg Duration</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="booking-form">
+                <div class="form-header">
+                    <h2 class="form-title" data-i18n="form-title">Schedule Your Demo</h2>
+                    <p class="form-subtitle" data-i18n="form-subtitle">Fill out the form below and we'll be in touch
+                        within 24 hours</p>
+                </div>
+
+                <div class="form-progress">
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                </div>
+
+                <form id="bookingForm">
+                    <!-- Step 1: Contact Information -->
+                    <div class="form-step active" data-step="1">
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-name">Full Name</span> <span
+                                    class="required">*</span></label>
+                            <input type="text" class="form-input" id="fullName" required placeholder="John Smith"
+                                data-i18n="ph-name">
+                            <div class="form-error" id="fullNameError">Please enter your full name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-email">Email Address</span> <span
+                                    class="required">*</span></label>
+                            <input type="email" class="form-input" id="email" required placeholder="john@company.com"
+                                data-i18n="ph-email">
+                            <div class="form-error" id="emailError">Please enter a valid email address</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-phone">Phone Number</span> <span
+                                    class="required">*</span></label>
+                            <input type="tel" class="form-input" id="phone" required placeholder="+1 (555) 123-4567"
+                                data-i18n="ph-phone">
+                            <div class="form-error" id="phoneError">Please enter your phone number</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-company">Company Name</span> <span
+                                    class="required">*</span></label>
+                            <input type="text" class="form-input" id="company" required placeholder="Your Company Inc."
+                                data-i18n="ph-company">
+                            <div class="form-error" id="companyError">Please enter your company name</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Business Details -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-size">Company Size</span> <span
+                                    class="required">*</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" name="companySize" id="size1" value="1-10" required>
+                                    <label for="size1" class="radio-label">
+                                        <div class="radio-icon">👤</div>
+                                        <div class="radio-text">1-10</div>
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="companySize" id="size2" value="11-50">
+                                    <label for="size2" class="radio-label">
+                                        <div class="radio-icon">👥</div>
+                                        <div class="radio-text">11-50</div>
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="companySize" id="size3" value="51-200">
+                                    <label for="size3" class="radio-label">
+                                        <div class="radio-icon">👨👩👧👦</div>
+                                        <div class="radio-text">51-200</div>
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="companySize" id="size4" value="200+">
+                                    <label for="size4" class="radio-label">
+                                        <div class="radio-icon">🏢</div>
+                                        <div class="radio-text">200+</div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-error" id="companySizeError">Please select your company size</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-industry">Industry</span> <span
+                                    class="required">*</span></label>
+                            <select class="form-select" id="industry" required>
+                                <option value="" data-i18n="ph-industry">Select your industry...</option>
+                                <option value="ecommerce" data-i18n="ind-ecom">E-commerce & Retail</option>
+                                <option value="healthcare" data-i18n="ind-health">Healthcare</option>
+                                <option value="finance" data-i18n="ind-fin">Finance & Banking</option>
+                                <option value="realestate" data-i18n="ind-real">Real Estate</option>
+                                <option value="hospitality" data-i18n="ind-hosp">Hospitality & Tourism</option>
+                                <option value="education" data-i18n="ind-edu">Education</option>
+                                <option value="technology" data-i18n="ind-tech">Technology & SaaS</option>
+                                <option value="manufacturing" data-i18n="ind-manu">Manufacturing</option>
+                                <option value="automotive" data-i18n="ind-auto">Automotive</option>
+                                <option value="other" data-i18n="ind-other">Other</option>
+                            </select>
+                            <div class="form-error" id="industryError">Please select your industry</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-agents">Which AI agents are you interested
+                                    in?</span> <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="agents" value="whatsapp" id="agentWhatsapp">
+                                    <span class="checkbox-label" data-i18n="chk-wa">💬 WhatsApp Agent - Customer
+                                        communication
+                                        automation</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="agents" value="crm" id="agentCRM">
+                                    <span class="checkbox-label" data-i18n="chk-crm">📊 CRM Intelligence - Lead
+                                        management & insights</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="agents" value="support" id="agentSupport">
+                                    <span class="checkbox-label" data-i18n="chk-sup">🎧 Support Expert - Technical issue
+                                        resolution</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="agents" value="sales" id="agentSales">
+                                    <span class="checkbox-label" data-i18n="chk-sales">💼 Sales Automation - Lead
+                                        qualification &
+                                        scheduling</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="agents" value="data" id="agentData">
+                                    <span class="checkbox-label" data-i18n="chk-data">📈 Data Analyst - Business
+                                        intelligence &
+                                        reporting</span>
+                                </label>
+                            </div>
+                            <div class="form-error" id="agentsError">Please select at least one agent</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Scheduling & Additional Info -->
+                    <div class="form-step" data-step="3">
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-date">Preferred Demo Date</span> <span
+                                    class="required">*</span></label>
+                            <input type="date" class="form-input" id="demoDate" required>
+                            <div class="input-hint">We'll confirm availability within 24 hours</div>
+                            <div class="form-error" id="demoDateError">Please select a preferred date</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="label-time">Preferred Time</span> <span
+                                    class="required">*</span></label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" name="demoTime" id="time1" value="morning" required>
+                                    <label for="time1" class="radio-label">
+                                        <div class="radio-icon">🌅</div>
+                                        <div class="radio-text" data-i18n="time-morn">Morning<br>9AM-12PM</div>
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="demoTime" id="time2" value="afternoon">
+                                    <label for="time2" class="radio-label">
+                                        <div class="radio-icon">☀️</div>
+                                        <div class="radio-text" data-i18n="time-noon">Afternoon<br>12PM-4PM</div>
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" name="demoTime" id="time3" value="evening">
+                                    <label for="time3" class="radio-label">
+                                        <div class="radio-icon">🌆</div>
+                                        <div class="radio-text" data-i18n="time-eve">Evening<br>4PM-7PM</div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-error" id="demoTimeError">Please select a preferred time</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label-challenges">Current Challenges & Goals</label>
+                            <textarea class="form-textarea" id="challenges"
+                                placeholder="Tell us about the business challenges you're facing and what you hope to achieve with AI automation..."
+                                data-i18n="ph-challenges"></textarea>
+                            <div class="input-hint">Optional but helps us prepare a more relevant demo</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label-referral">How did you hear about us?</label>
+                            <select class="form-select" id="referralSource">
+                                <option value="" data-i18n="ph-referral">Select an option...</option>
+                                <option value="google">Google Search</option>
+                                <option value="social">Social Media</option>
+                                <option value="referral">Referral</option>
+                                <option value="event">Event/Conference</option>
+                                <option value="ad">Advertisement</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;"
+                            data-i18n="btn-prev">←
+                            Previous</button>
+                        <button type="button" class="btn btn-primary" id="nextBtn" data-i18n="btn-next">Next →</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;"
+                            data-i18n="btn-submit">Schedule
+                            Demo 🚀</button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">✓</div>
+                    <h2 class="success-title" data-i18n="success-title">Demo Request Confirmed!</h2>
+                    <p class="success-text" data-i18n="success-msg">Thank you for your interest. We've received your
+                        demo request and will
+                        contact you within 24 hours to confirm your appointment.</p>
+
+                    <div class="success-details" id="bookingDetails">
+                        <!-- Details will be populated by JavaScript -->
+                    </div>
+
+                    <button type="button" class="btn btn-primary" onclick="location.reload()" data-i18n="btn-again">Book
+                        Another Demo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script>
+        // Language Toggle Logic
+        const langToggle = document.getElementById('lang-toggle');
+        let currentLang = localStorage.getItem('language') || 'en';
+
+        function updateLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+            // Update button text
+            if (langToggle) {
+                langToggle.textContent = lang === 'en' ? 'العربية' : 'English';
+            }
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // Handle specific font changes for Arabic if needed
+            if (lang === 'ar') {
+                document.body.style.fontFamily = "'Tajawal', sans-serif"; // Example Arabic font if available, or fallback
+            } else {
+                document.body.style.fontFamily = "'Darker Grotesque', sans-serif";
+            }
+
+            localStorage.setItem('language', lang);
+        }
+
+        if (langToggle) {
+            langToggle.addEventListener('click', () => {
+                currentLang = currentLang === 'en' ? 'ar' : 'en';
+                updateLanguage(currentLang);
+            });
+        }
+
+        // Initialize
+        updateLanguage(currentLang);
+
+        // Previous Form Logic (Keep existing)
+        // Multi-step form logic
+        let currentStep = 1;
+        const totalSteps = 3;
+        // ... rest of existing script
+
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('bookingForm');
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('demoDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        function updateStepDisplay() {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+
+            // Show current step
+            document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+
+            // Update progress bars
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                if (index < currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+
+            // Update buttons
+            prevBtn.style.display = currentStep === 1 ? 'none' : 'block';
+            nextBtn.style.display = currentStep === totalSteps ? 'none' : 'block';
+            submitBtn.style.display = currentStep === totalSteps ? 'block' : 'none';
+
+            // Scroll to top of form
+            document.querySelector('.booking-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function validateStep(step) {
+            let isValid = true;
+            const currentStepElement = document.querySelector(`[data-step="${step}"]`);
+
+            // Clear previous errors
+            currentStepElement.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(input => {
+                input.classList.remove('error');
+            });
+            currentStepElement.querySelectorAll('.form-error').forEach(error => {
+                error.style.display = 'none';
+            });
+
+            if (step === 1) {
+                // Validate contact information
+                const fullName = document.getElementById('fullName');
+                const email = document.getElementById('email');
+                const phone = document.getElementById('phone');
+                const company = document.getElementById('company');
+
+                if (!fullName.value.trim()) {
+                    showError('fullName', 'fullNameError');
+                    isValid = false;
+                }
+
+                if (!email.value.trim() || !isValidEmail(email.value)) {
+                    showError('email', 'emailError');
+                    isValid = false;
+                }
+
+                if (!phone.value.trim()) {
+                    showError('phone', 'phoneError');
+                    isValid = false;
+                }
+
+                if (!company.value.trim()) {
+                    showError('company', 'companyError');
+                    isValid = false;
+                }
+            }
+
+            if (step === 2) {
+                // Validate business details
+                const companySize = document.querySelector('input[name="companySize"]:checked');
+                const industry = document.getElementById('industry');
+                const agents = document.querySelectorAll('input[name="agents"]:checked');
+
+                if (!companySize) {
+                    document.getElementById('companySizeError').style.display = 'block';
+                    isValid = false;
+                }
+
+                if (!industry.value) {
+                    showError('industry', 'industryError');
+                    isValid = false;
+                }
+
+                if (agents.length === 0) {
+                    document.getElementById('agentsError').style.display = 'block';
+                    isValid = false;
+                }
+            }
+
+            if (step === 3) {
+                // Validate scheduling
+                const demoDate = document.getElementById('demoDate');
+                const demoTime = document.querySelector('input[name="demoTime"]:checked');
+
+                if (!demoDate.value) {
+                    showError('demoDate', 'demoDateError');
+                    isValid = false;
+                }
+
+                if (!demoTime) {
+                    document.getElementById('demoTimeError').style.display = 'block';
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        function showError(inputId, errorId) {
+            document.getElementById(inputId).classList.add('error');
+            document.getElementById(errorId).style.display = 'block';
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (validateStep(currentStep)) {
+                currentStep++;
+                updateStepDisplay();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentStep--;
+            updateStepDisplay();
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (validateStep(currentStep)) {
+                // Collect form data
+                const formData = {
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    company: document.getElementById('company').value,
+                    companySize: document.querySelector('input[name="companySize"]:checked').value,
+                    industry: document.getElementById('industry').value,
+                    agents: Array.from(document.querySelectorAll('input[name="agents"]:checked')).map(cb => cb.value),
+                    demoDate: document.getElementById('demoDate').value,
+                    demoTime: document.querySelector('input[name="demoTime"]:checked').value,
+                    challenges: document.getElementById('challenges').value,
+                    referralSource: document.getElementById('referralSource').value
+                };
+
+                const agentNames = {
+                    'whatsapp': 'WhatsApp Agent',
+                    'crm': 'CRM Intelligence',
+                    'support': 'Support Expert',
+                    'sales': 'Sales Automation',
+                    'data': 'Data Analyst'
+                };
+
+                const timeLabels = {
+                    'morning': '9:00 AM - 12:00 PM',
+                    'afternoon': '12:00 PM - 4:00 PM',
+                    'evening': '4:00 PM - 7:00 PM'
+                };
+
+                // Format WhatsApp message
+                let message = `*New Demo Request (Neural AI)* 🚀\n\n`;
+                message += `*Contact Info:*\n`;
+                message += `👤 Name: ${formData.fullName}\n`;
+                message += `📧 Email: ${formData.email}\n`;
+                message += `📱 Phone: ${formData.phone}\n`;
+                message += `🏢 Company: ${formData.company} (${formData.companySize})\n`;
+                message += `🏭 Industry: ${formData.industry}\n\n`;
+
+                message += `*Preferences:*\n`;
+                message += `📅 Date: ${formData.demoDate}\n`;
+                message += `⏰ Time: ${timeLabels[formData.demoTime]}\n`;
+                message += `🤖 Interested In: ${formData.agents.map(a => agentNames[a]).join(', ')}\n\n`;
+
+                if (formData.challenges) {
+                    message += `*Challenges:*\n${formData.challenges}\n\n`;
+                }
+
+                if (formData.referralSource) {
+                    message += `*Referral:* ${formData.referralSource}`;
+                }
+
+                // Redirect to WhatsApp
+                const whatsappUrl = `https://wa.me/201024354458?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+
+                // Show success message briefly (optional, since we redirect)
+                form.style.display = 'none';
+                document.querySelector('.form-header').style.display = 'none';
+                document.querySelector('.form-progress').style.display = 'none';
+                document.getElementById('successMessage').classList.add('active');
+
+                // Populate details for valid confirmation page look even if redirected
+                displayBookingConfirmation(formData);
+            }
+        });
+
+        function displayBookingConfirmation(data) {
+            const detailsContainer = document.getElementById('bookingDetails');
+
+            const agentNames = {
+                'whatsapp': 'WhatsApp Agent',
+                'crm': 'CRM Intelligence',
+                'support': 'Support Expert',
+                'sales': 'Sales Automation',
+                'data': 'Data Analyst'
+            };
+
+            const timeLabels = {
+                'morning': '9:00 AM - 12:00 PM',
+                'afternoon': '12:00 PM - 4:00 PM',
+                'evening': '4:00 PM - 7:00 PM'
+            };
+
+            detailsContainer.innerHTML = `
+                <div class="detail-row">
+                    <span class="detail-label">Name:</span>
+                    <span class="detail-value">${data.fullName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email:</span>
+                    <span class="detail-value">${data.email}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Company:</span>
+                    <span class="detail-value">${data.company}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Demo Date:</span>
+                    <span class="detail-value">${new Date(data.demoDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Time Preference:</span>
+                    <span class="detail-value">${timeLabels[data.demoTime]}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Agents of Interest:</span>
+                    <span class="detail-value">${data.agents.map(a => agentNames[a]).join(', ')}</span>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>
